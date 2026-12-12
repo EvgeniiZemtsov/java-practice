@@ -19,13 +19,15 @@ public class CompletableFuturePractice {
             long start = System.nanoTime();
             CompletableFuture<String> stringCompletableFuture = CompletableFuture.supplyAsync(CompletableFuturePractice::getString, executor);
 
-            CompletableFuture<Integer> resultCompletableFuture = stringCompletableFuture.thenCompose(string -> CompletableFuture.supplyAsync(CompletableFuturePractice::getInt, executor));
-            CompletableFuture<Integer> finalCompletableFuture = resultCompletableFuture.orTimeout(5, TimeUnit.SECONDS).exceptionally(e -> -1);
+            CompletableFuture<Integer> resultCompletableFuture = stringCompletableFuture
+                    .thenCompose(string -> CompletableFuture.supplyAsync(CompletableFuturePractice::getInt, executor));
+            CompletableFuture<Integer> finalCompletableFuture = resultCompletableFuture
+                    .orTimeout(5, TimeUnit.SECONDS)
+                    .exceptionally(e -> -1);
             finalCompletableFuture.join();
             long end = System.nanoTime();
             duration = end - start;
-        }
-        finally {
+        } finally {
             executor.shutdown();
         }
         return duration;
@@ -39,14 +41,15 @@ public class CompletableFuturePractice {
             CompletableFuture<String> stringCompletableFuture = CompletableFuture.supplyAsync(CompletableFuturePractice::getString, executor);
             CompletableFuture<Integer> integerCompletableFuture = CompletableFuture.supplyAsync(CompletableFuturePractice::getInt, executor);
 
-            CompletableFuture<String> resultCompletableFuture = stringCompletableFuture.thenCombine(integerCompletableFuture, (str, num) -> str + num);
-            CompletableFuture<String> finalCompletableFuture = resultCompletableFuture.orTimeout(5, TimeUnit.SECONDS).exceptionally(e -> "fail");
+            CompletableFuture<String> resultCompletableFuture = stringCompletableFuture
+                    .thenCombine(integerCompletableFuture, (str, num) -> str + num);
+            CompletableFuture<String> finalCompletableFuture = resultCompletableFuture
+                    .orTimeout(5, TimeUnit.SECONDS)
+                    .exceptionally(e -> "fail");
             finalCompletableFuture.join();
             long end = System.nanoTime();
             duration = end - start;
-        }
-
-        finally {
+        } finally {
             executor.shutdown();
         }
         return duration;
